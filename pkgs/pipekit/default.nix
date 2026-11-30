@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "1bkml94kzyc6i0dv7k62d96b3w2l9v1mpcsh2i4d4f21x8k1jhm4";
-    aarch64-linux = "05n27zgl41k69d4bm6wgifrgmizd5fafcspnzjnqf342kzmixdb7";
-    x86_64-darwin = "136s63rxlgqrzsn4s0nsdlmnrzhyw5hxkjv5wdh3qf5g442wlki2";
-    aarch64-darwin = "0qb0hcp8ks3awgyb8r25qxdz7gzwwva7kfkdrsdxh1fzdwbcqmpv";
+    x86_64-linux = "00363r9w8ppr5fmlz48dymsf9vdlqvna8mca9gzqzprkm8xxalq6";
+    aarch64-linux = "1acjzwp981d122p7k2fr32aciz4m619k5dpqc5wb138h8c7zs5q8";
+    x86_64-darwin = "02g9zi35xl3s3r2fsh55lhhqrc4yvxks058ia3ypl7wh1pghc6b3";
+    aarch64-darwin = "00myxqiysbi9yabmc47g979wg5b5xb6s51acdi6rm9ycdq023zg2";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/pipekit/cli/releases/download/v8.7.1/cli_8.7.1_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/pipekit/cli/releases/download/v8.7.1/cli_8.7.1_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/pipekit/cli/releases/download/v8.7.1/cli_8.7.1_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/pipekit/cli/releases/download/v8.7.1/cli_8.7.1_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/pipekit/cli/releases/download/v8.9.0/cli_8.9.0_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/pipekit/cli/releases/download/v8.9.0/cli_8.9.0_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/pipekit/cli/releases/download/v8.9.0/cli_8.9.0_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/pipekit/cli/releases/download/v8.9.0/cli_8.9.0_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "pipekit";
-  version = "8.7.1";
+  version = "8.9.0";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
