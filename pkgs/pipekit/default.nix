@@ -9,22 +9,22 @@
 let
   inherit (stdenvNoCC.hostPlatform) system;
   shaMap = {
-    x86_64-linux = "04201k6c48cs0rk5vss74h24h5p78iwryn99r2hkj7pfmi106yd5";
-    aarch64-linux = "17qxjnzcv6s159maw4jcn4x6ih4whk7bxskky5jbc3ldnh75bjhk";
-    x86_64-darwin = "0gmqmmfw8wrlq231d13vldqp0834a6z6nin52zwklm7b0zqlirsg";
-    aarch64-darwin = "177qb7mivbdi267vp28x1sw5f10vpjdzbx9145lzwx3qybs1gx89";
+    x86_64-linux = "18sz3wf1bj5jin76s2zgnvs9sz609viid2vj9gqq9y1hpr8ms3mb";
+    aarch64-linux = "01rsalkz2iz7qnprchwyqw1czk8sl2xnalg61gzc3zffk2zm5lzg";
+    x86_64-darwin = "048phzx4f5dp0dn38al0y3vlxyfai8fvg9zkhjx0kpkbbwcb56mf";
+    aarch64-darwin = "0ivgzzc3f1bhc5mzk9h8bsj57lc2q6l4ikq5wp13davxjqhk5jw8";
   };
 
   urlMap = {
-    x86_64-linux = "https://github.com/pipekit/cli/releases/download/v9.2.2/cli_9.2.2_linux_amd64.tar.gz";
-    aarch64-linux = "https://github.com/pipekit/cli/releases/download/v9.2.2/cli_9.2.2_linux_arm64.tar.gz";
-    x86_64-darwin = "https://github.com/pipekit/cli/releases/download/v9.2.2/cli_9.2.2_darwin_amd64.tar.gz";
-    aarch64-darwin = "https://github.com/pipekit/cli/releases/download/v9.2.2/cli_9.2.2_darwin_arm64.tar.gz";
+    x86_64-linux = "https://github.com/pipekit/cli/releases/download/v9.2.3/cli_9.2.3_linux_amd64.tar.gz";
+    aarch64-linux = "https://github.com/pipekit/cli/releases/download/v9.2.3/cli_9.2.3_linux_arm64.tar.gz";
+    x86_64-darwin = "https://github.com/pipekit/cli/releases/download/v9.2.3/cli_9.2.3_darwin_amd64.tar.gz";
+    aarch64-darwin = "https://github.com/pipekit/cli/releases/download/v9.2.3/cli_9.2.3_darwin_arm64.tar.gz";
   };
 in
 stdenvNoCC.mkDerivation {
   pname = "pipekit";
-  version = "9.2.2";
+  version = "9.2.3";
   src = fetchurl {
     url = urlMap.${system};
     sha256 = shaMap.${system};
@@ -35,8 +35,10 @@ stdenvNoCC.mkDerivation {
   nativeBuildInputs = [ installShellFiles ];
 
   installPhase = ''
+    runHook preInstall
     mkdir -p $out/bin
     cp -vr ./pipekit $out/bin/pipekit
+    runHook postInstall
   '';
 
   meta = {
